@@ -214,13 +214,13 @@
             "VirtualSensor": true,
             "ModelPath": "vt_estimation_model.tflite",
             "Formula": "USE_ML_MODEL",
-            "Combination": ["battery", "btmspkr_therm", "charging_therm", "disp_therm", "north_therm", "quiet_therm", "rfpa_therm", "soc_therm", "usb_pwr_therm"],
+            "Combination": ["btmspkr_therm", "charging_therm", "disp_therm", "north_therm", "quiet_therm", "rfpa_therm", "soc_therm", "usb_pwr_therm"],
             "Multiplier": 0.001,
             "Offset": 500,
             "PreviousSampleCount": 3,
             "OffsetThresholds" : [50000, 53000],
             "OffsetValues" : [500, 1000],
-            "SupportUnderSampling": true
+            "BackupSensor" : "VIRTUAL-SKIN-LEGACY"
         },
         {
             "Name": "VIRTUAL-SKIN-MODEL-UPPER-CLAMPED",
@@ -272,7 +272,7 @@
             "Formula": "COUNT_THRESHOLD",
             "StepRatio": 0.2,
             "Combination": ["VIRTUAL-SKIN-MODEL-LEGACY-DIFF", "VIRTUAL-SKIN-LEGACY-MODEL-DIFF"],
-            "Coefficient": [7000, 7000],
+            "Coefficient": [10000, 7000],
             "Multiplier": 1,
             "PassiveDelay": 7000
         },
@@ -296,7 +296,8 @@
             "Combination": ["VIRTUAL-SKIN-LEGACY", "VIRTUAL-SKIN-MODEL-CLAMPED"],
             "Coefficient": ["VT_LEGACY_WEIGHT", "VT_MODEL_WEIGHT"],
             "CoefficientType": ["SENSOR", "SENSOR"],
-            "Multiplier": 1
+            "Multiplier": 1,
+            "StepRatio": 0.4
         },
         {
             "Name": "VIRTUAL-SKIN-LSTM-MODEL",
@@ -735,8 +736,8 @@
                     "MaxReleaseStep": 1,
                     "MaxThrottleStep": 1,
                     "BindedPowerRail": "S2S_VDD_G3D",
-                    "CdevCeiling": [0, 9, 9, 9, 10, 12, 12],
-                    "LimitInfo": [0, 0, 0, 0, 0, 12, 12]
+                    "CdevCeilingFrequency": [940000, 419000, 419000, 419000, 376000, 302000, 302000],
+                    "LimitInfoFrequency": [940000, 940000, 940000, 940000, 940000, 302000, 302000]
                 },
                 {
                     "CdevRequest": "tpu_cooling",
@@ -778,7 +779,7 @@
                 {
                     "CdevRequest": "thermal-gpufreq-0",
                     "CdevWeightForPID": [1, 1, 1, 1, 1, 1, 1],
-                    "CdevCeiling": [0, 9, 9, 10, 12, 12, 12]
+                    "CdevCeilingFrequency": [940000, 419000, 419000, 376000, 302000, 302000, 302000]
                 }
             ]
         },
@@ -1005,7 +1006,7 @@
                 "MinAllocPower":["NAN", "NAN", 0, "NAN", "NAN", "NAN", "NAN"],
                 "MaxAllocPower":["NAN", "NAN", 6219, "NAN", "NAN", "NAN", "NAN"],
                 "I_Cutoff":["NAN", "NAN", 6, "NAN", "NAN", "NAN", "NAN"],
-                "I_Default":1302
+                "I_Default":846
             },
             "ExcludedPowerInfo": [
                 {
@@ -1149,7 +1150,8 @@
         {
             "Name":"thermal-gpufreq-0",
             "Type":"GPU",
-            "WritePath":"/dev/thermal/cdev-by-name/thermal-gpufreq-0/user_vote"
+            "WritePath":"/dev/thermal/cdev-by-name/thermal-gpufreq-0/user_vote",
+            "ScalingAvailableFrequenciesPath": "/sys/devices/platform/1f000000.mali/available_frequencies"
         },
         {
             "Name":"chg_mdis",

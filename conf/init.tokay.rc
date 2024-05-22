@@ -76,6 +76,8 @@ on fs
     chown system system /sys/class/backlight/panel0-backlight/ssc_en
     chmod 664 /sys/class/backlight/panel0-backlight/ssc_en
 
-# Disable Async DVFS
-on property:sys.boot_completed=1
-    write /sys/devices/platform/26040000.cal_if/async_dvfs_enabled 0
+# For Japan sku, always enforce camera shutter sound
+# Since this property is read by the audio server in system service,
+# it should be written by the system init.
+on property:ro.boot.hardware.sku=G1B60
+    setprop audio.camerasound.force true
