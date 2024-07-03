@@ -82,6 +82,6 @@ on fs
 on property:ro.boot.hardware.sku=G1B60
     setprop audio.camerasound.force true
 
-# Enable bootstrap when warrarnty is set
-on boot && property:ro.boot.warranty.sku=*
-    setprop setupwizard.feature.provisioning_profile_mode true
+# Check serial no. from specific TK4 devices for audio.
+on property:ro.boot.serialno=*
+    setprop vendor.audio_hal.device.serialno ${ro.boot.serialno}

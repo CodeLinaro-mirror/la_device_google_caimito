@@ -60,7 +60,7 @@ include device/google/gs-common/pixelsupport/pixelsupport.mk
 
 # Increment the SVN for any official public releases
 PRODUCT_VENDOR_PROPERTIES += \
-    ro.vendor.build.svn=1
+    ro.vendor.build.svn=2
 
 # go/lyric-soong-variables
 $(call soong_config_set,lyric,camera_hardware,tokay)
@@ -267,6 +267,8 @@ PRODUCT_SOONG_NAMESPACES += vendor/google_devices/caimito/prebuilts
 PRODUCT_SOONG_NAMESPACES += device/google/caimito/location/tokay
 $(call soong_config_set, gpssdk, buildtype, $(TARGET_BUILD_VARIANT))
 PRODUCT_PACKAGES += gps.cfg
+# For GPS property
+PRODUCT_VENDOR_PROPERTIES += ro.vendor.gps.pps.enabled=true
 
 # Display LBE
 PRODUCT_DEFAULT_PROPERTY_OVERRIDES += vendor.display.lbe.supported=1
