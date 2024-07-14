@@ -59,8 +59,15 @@ include device/google/gs-common/modem/radio_ext/radio_ext.mk
 include device/google/gs-common/pixelsupport/pixelsupport.mk
 
 # Increment the SVN for any official public releases
+ifdef RELEASE_SVN_TOKAY
+TARGET_SVN ?= $(RELEASE_SVN_TOKAY)
+else
+# Set this for older releases that don't use build flag
+TARGET_SVN ?= 03
+endif
+
 PRODUCT_VENDOR_PROPERTIES += \
-    ro.vendor.build.svn=2
+    ro.vendor.build.svn=$(TARGET_SVN)
 
 # go/lyric-soong-variables
 $(call soong_config_set,lyric,camera_hardware,tokay)
@@ -412,3 +419,7 @@ ifneq (,$(filter userdebug eng, $(TARGET_BUILD_VARIANT)))
 PRODUCT_PACKAGES += \
    com.google.caimito.hardware.threadnetwork
 endif
+
+# Bluetooth device id
+PRODUCT_PRODUCT_PROPERTIES += \
+    bluetooth.device_id.product_id=20498
