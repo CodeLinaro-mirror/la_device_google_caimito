@@ -63,7 +63,7 @@ ifdef RELEASE_SVN_TOKAY
 TARGET_SVN ?= $(RELEASE_SVN_TOKAY)
 else
 # Set this for older releases that don't use build flag
-TARGET_SVN ?= 03
+TARGET_SVN ?= 04
 endif
 
 PRODUCT_VENDOR_PROPERTIES += \
@@ -424,3 +424,7 @@ endif
 # Bluetooth device id
 PRODUCT_PRODUCT_PROPERTIES += \
     bluetooth.device_id.product_id=20498
+
+# Set support for LEA multicodec
+PRODUCT_PRODUCT_PROPERTIES += \
+    bluetooth.core.le_audio.codec_extension_aidl.enabled=true
