@@ -33,13 +33,13 @@
     <integer name="config_screenBrightnessDim">6</integer>
 
      <!-- Default strength, in percentage, of bright color reduction when activated. -->
-    <integer name="config_reduceBrightColorsStrengthDefault">50</integer>
+    <integer name="config_reduceBrightColorsStrengthDefault">35</integer>
 
     <!-- Minimum strength, in percentage, supported by bright color reduction. -->
     <integer name="config_reduceBrightColorsStrengthMin">25</integer>
 
     <!-- Maximum strength, in percentage, supported by bright color reduction. -->
-    <integer name="config_reduceBrightColorsStrengthMax">75</integer>
+    <integer name="config_reduceBrightColorsStrengthMax">50</integer>
 
     <!-- Minimum screen brightness setting allowed by power manager.
          The user is forbidden from setting the brightness below this level.  -->
@@ -53,6 +53,10 @@
          Must be in the range specified by minimum and maximum. -->
     <!-- 140 nits: (140-2)/(1250-2)*(0.61-0.0)+0.0 = 0.067451923 -->
     <item name="config_screenBrightnessSettingDefaultFloat" format="float" type="dimen">0.067451923</item>
+
+    <!-- The maximum range of gamma adjustment possible using the screen
+         auto-brightness adjustment setting. -->
+    <fraction name="config_autoBrightnessAdjustmentMaxGamma">105%</fraction>
 
     <!-- The default refresh rate. Pixel 6 manages this using the peak refresh rate setting, so set
          this value to 0 so it has no effect. -->

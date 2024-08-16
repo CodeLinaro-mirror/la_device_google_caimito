@@ -100,7 +100,7 @@
         "9999999",
         "1425000",
         "1197000",
-        "0"
+        "820000"
       ],
       "ResetOnInit": true
     },
@@ -243,7 +243,8 @@
       "Values": [
         "1280",
         "1100",
-        "1280 1100 1055"
+        "1280 1100 1055",
+        "1100 1055 1055"
       ],
       "DefaultIndex": 1,
       "ResetOnInit": true
@@ -284,7 +285,6 @@
         "0x0",
         "0x80"
       ],
-      "DefaultIndex": 0,
       "ResetOnInit": true
     },
     {
@@ -324,6 +324,42 @@
         "765",
         "600",
         "1"
+      ],
+      "ResetOnInit": true
+    },
+    {
+      "Name": "TAUclampMinOnNiceEnable",
+      "Path": "/proc/vendor_sched/groups/ta/uclamp_min_on_nice_enable",
+      "Values": [
+        "1",
+        "0"
+      ],
+      "ResetOnInit": true
+    },
+    {
+      "Name": "TAUclampMinOnNiceMidValue",
+      "Path": "/proc/vendor_sched/groups/ta/uclamp_min_on_nice_mid_value",
+      "Values": [
+        "600",
+        "0"
+      ],
+      "ResetOnInit": true
+    },
+    {
+      "Name": "TAUclampMinOnNiceHighPrio",
+      "Path": "/proc/vendor_sched/groups/ta/uclamp_min_on_nice_high_prio",
+      "Values": [
+        "119",
+        "120"
+      ],
+      "ResetOnInit": true
+    },
+    {
+      "Name": "TAUclampMinOnNiceMidPrio",
+      "Path": "/proc/vendor_sched/groups/ta/uclamp_min_on_nice_mid_prio",
+      "Values": [
+        "128",
+        "130"
       ],
       "ResetOnInit": true
     },
@@ -443,6 +479,7 @@
       "Path": "/proc/vendor_sched/groups/ta/preferred_idle_mask_high",
       "Values": [
         "0xff",
+        "0xf0",
         "0x7f"
       ],
       "ResetOnInit": true
@@ -452,6 +489,7 @@
       "Path": "/proc/vendor_sched/groups/ta/preferred_idle_mask_mid",
       "Values": [
         "0xff",
+        "0xf0",
         "0x7f"
       ],
       "ResetOnInit": true
@@ -461,6 +499,7 @@
       "Path": "/proc/vendor_sched/groups/ta/preferred_idle_mask_low",
       "Values": [
         "0xff",
+        "0xf0",
         "0x7f"
       ],
       "ResetOnInit": true
@@ -673,15 +712,6 @@
       "DefaultIndex": 0
     },
     {
-      "Name": "PMU_FORCE_LIMIT",
-      "Path": "/proc/vendor_sched/pmu_force_limited",
-      "Values": [
-        "1",
-        "0"
-      ],
-      "DefaultIndex": 0
-    },
-    {
       "Name": "EM_Profile",
       "Path": "/sys/kernel/pixel_em/active_profile",
       "Values": [
@@ -708,13 +738,11 @@
       "Path": "/sys/devices/system/cpu/cpufreq/policy0/sched_pixel/spc_threshold",
       "Values": [
         "76",
-        "70",
-        "40",
-        "55",
-        "42",
-        "35",
+        "10",
+        "47",
+        "45",
+        "36",
         "30",
-        "20",
         "0"
       ],
       "DefaultIndex": 0
@@ -736,11 +764,10 @@
       "Values": [
         "59",
         "50",
-        "32",
-        "15",
         "30",
-        "20",
-        "18"
+        "2",
+        "23",
+        "20"
       ],
       "DefaultIndex": 0
     },
@@ -760,6 +787,7 @@
       "Values": [
         "62",
         "50",
+        "0",
         "20",
         "22"
       ],
@@ -827,6 +855,24 @@
       "Values": [
         "20 80",
         "20 40"
+      ],
+      "ResetOnInit": true
+    },
+    {
+      "Name": "PA_KILL",
+      "Path": "/sys/kernel/vendor_mm/pa_kill/reclaim_kb",
+      "Values": [
+        "102400",
+        "0"
+      ],
+      "ResetOnInit": false
+    },
+    {
+      "Name": "KswapdUclaimMin",
+      "Path": "/sys/kernel/vendor_mm/kswapd_uclamp_min",
+      "Values": [
+        "0",
+        "200"
       ],
       "ResetOnInit": true
     }
@@ -1291,9 +1337,15 @@
     },
     {
       "PowerHint": "DISPLAY_INACTIVE",
-      "Node": "SysGroupCfsSkipMask",
+      "Node": "KswapdUclaimMin",
       "Duration": 0,
-      "Value": "0x80"
+      "Value": "0"
+    },
+    {
+      "PowerHint": "CAMERA_PA_KILL_BOOST",
+      "Node": "PA_KILL",
+      "Duration": 0,
+      "Value": "102400"
     },
     {
       "PowerHint": "CAMERA_LAUNCH",
@@ -1467,25 +1519,73 @@
       "PowerHint": "CAMERA_CAPTURE_CPU_THROTTLE",
       "Node": "PMU_LIT_SPC_THRESHOLD",
       "Duration": 3000,
-      "Value": "40"
+      "Value": "10"
     },
     {
       "PowerHint": "CAMERA_CAPTURE_CPU_THROTTLE",
       "Node": "PMU_MID_SPC_THRESHOLD",
       "Duration": 3000,
-      "Value": "15"
+      "Value": "2"
     },
     {
       "PowerHint": "CAMERA_CAPTURE_CPU_THROTTLE",
       "Node": "PMU_BIG_SPC_THRESHOLD",
       "Duration": 3000,
-      "Value": "20"
+      "Value": "0"
     },
     {
       "PowerHint": "CAMERA_CAPTURE_CPU_THROTTLE",
-      "Node": "TAUClampBoost",
+      "Node": "ReducePreferIdle",
       "Duration": 3000,
-      "Value": "600"
+      "Value": "0"
+    },
+    {
+      "PowerHint": "CAMERA_CAPTURE_CPU_THROTTLE",
+      "Node": "TAPreferredIdleMaskHigh",
+      "Duration": 3000,
+      "Value": "0xf0"
+    },
+    {
+      "PowerHint": "CAMERA_CAPTURE_CPU_THROTTLE",
+      "Node": "TAPreferredIdleMaskMid",
+      "Duration": 3000,
+      "Value": "0xf0"
+    },
+    {
+      "PowerHint": "CAMERA_CAPTURE_CPU_THROTTLE",
+      "Node": "TAPreferredIdleMaskLow",
+      "Duration": 3000,
+      "Value": "0xf0"
+    },
+    {
+      "PowerHint": "CAMERA_CAPTURE_CPU_THROTTLE",
+      "Node": "TAUclampMinOnNiceEnable",
+      "Duration": 3000,
+      "Value": "1"
+    },
+    {
+      "PowerHint": "CAMERA_CAPTURE_CPU_THROTTLE",
+      "Node": "TAUclampMinOnNiceMidValue",
+       "Duration": 3000,
+       "Value": "600"
+    },
+    {
+      "PowerHint": "CAMERA_CAPTURE_CPU_THROTTLE",
+      "Node": "TAUclampMinOnNiceHighPrio",
+      "Duration": 3000,
+      "Value": "119"
+    },
+    {
+      "PowerHint": "CAMERA_CAPTURE_CPU_THROTTLE",
+      "Node": "TAUclampMinOnNiceMidPrio",
+      "Duration": 3000,
+      "Value": "128"
+    },
+    {
+      "PowerHint": "CAMERA_CAPTURE_CPU_THROTTLE",
+      "Node": "TAPreferIdle",
+      "Duration": 3000,
+      "Value": "1"
     },
     {
       "PowerHint": "CAMERA_THERMAL_SEVERE_BOOST",
@@ -1779,7 +1879,7 @@
       "PowerHint": "CAMERA_STREAMING_EXTREME",
       "Node": "PMU_LIT_SPC_THRESHOLD",
       "Duration": 0,
-      "Value": "20"
+      "Value": "47"
     },
     {
       "PowerHint": "CAMERA_STREAMING_EXTREME",
@@ -1791,7 +1891,7 @@
       "PowerHint": "CAMERA_STREAMING_EXTREME",
       "Node": "PMU_MID_SPC_THRESHOLD",
       "Duration": 0,
-      "Value": "30"
+      "Value": "20"
     },
     {
       "PowerHint": "CAMERA_STREAMING_EXTREME",
@@ -1813,12 +1913,6 @@
     },
     {
       "PowerHint": "CAMERA_STREAMING_EXTREME",
-      "Node": "PMU_FORCE_LIMIT",
-      "Duration": 0,
-      "Value": "1"
-    },
-    {
-      "PowerHint": "CAMERA_STREAMING_EXTREME",
       "Node": "EM_Profile",
       "Duration": 0,
       "Value": "cam2"
@@ -1827,7 +1921,7 @@
       "PowerHint": "CAMERA_STREAMING_EXTREME",
       "Node": "CPUDVFSHeadroom",
       "Duration": 0,
-      "Value": "1100"
+      "Value": "1100 1055 1055"
     },
     {
       "PowerHint": "CAMERA_STREAMING_EXTREME",
@@ -1923,7 +2017,7 @@
       "PowerHint": "CAMERA_STREAMING_HIGH",
       "Node": "PMU_LIT_SPC_THRESHOLD",
       "Duration": 0,
-      "Value": "55"
+      "Value": "45"
     },
     {
       "PowerHint": "CAMERA_STREAMING_HIGH",
@@ -1935,7 +2029,7 @@
       "PowerHint": "CAMERA_STREAMING_HIGH",
       "Node": "PMU_MID_SPC_THRESHOLD",
       "Duration": 0,
-      "Value": "32"
+      "Value": "30"
     },
     {
       "PowerHint": "CAMERA_STREAMING_HIGH",
@@ -1957,12 +2051,6 @@
     },
     {
       "PowerHint": "CAMERA_STREAMING_HIGH",
-      "Node": "PMU_FORCE_LIMIT",
-      "Duration": 0,
-      "Value": "1"
-    },
-    {
-      "PowerHint": "CAMERA_STREAMING_HIGH",
       "Node": "EM_Profile",
       "Duration": 0,
       "Value": "cam2"
@@ -1971,7 +2059,7 @@
       "PowerHint": "CAMERA_STREAMING_HIGH",
       "Node": "CPUDVFSHeadroom",
       "Duration": 0,
-      "Value": "1100"
+      "Value": "1100 1055 1055"
     },
     {
       "PowerHint": "CAMERA_STREAMING_HIGH",
@@ -1984,12 +2072,6 @@
       "Node": "CDPreferHighCap",
       "Duration": 0,
       "Value": "0"
-    },
-    {
-      "PowerHint": "CAMERA_STREAMING_HIGH",
-      "Node": "CPULittleClusterMaxFreq",
-      "Duration": 0,
-      "Value": "1548000"
     },
     {
       "PowerHint": "CAMERA_STREAMING_HIGH",
@@ -2091,7 +2173,7 @@
       "PowerHint": "CAMERA_STREAMING_STANDARD",
       "Node": "PMU_LIT_SPC_THRESHOLD",
       "Duration": 0,
-      "Value": "55"
+      "Value": "47"
     },
     {
       "PowerHint": "CAMERA_STREAMING_STANDARD",
@@ -2103,7 +2185,7 @@
       "PowerHint": "CAMERA_STREAMING_STANDARD",
       "Node": "PMU_MID_SPC_THRESHOLD",
       "Duration": 0,
-      "Value": "30"
+      "Value": "23"
     },
     {
       "PowerHint": "CAMERA_STREAMING_STANDARD",
@@ -2115,17 +2197,11 @@
       "PowerHint": "CAMERA_STREAMING_STANDARD",
       "Node": "PMU_BIG_SPC_THRESHOLD",
       "Duration": 0,
-      "Value": "22"
+      "Value": "20"
     },
     {
       "PowerHint": "CAMERA_STREAMING_STANDARD",
       "Node": "PMU_POLL",
-      "Duration": 0,
-      "Value": "1"
-    },
-    {
-      "PowerHint": "CAMERA_STREAMING_STANDARD",
-      "Node": "PMU_FORCE_LIMIT",
       "Duration": 0,
       "Value": "1"
     },
@@ -2437,12 +2513,6 @@
     },
     {
       "PowerHint": "CAMERA_STREAMING_VIDEO_CALL",
-      "Node": "PMU_FORCE_LIMIT",
-      "Duration": 0,
-      "Value": "1"
-    },
-    {
-      "PowerHint": "CAMERA_STREAMING_VIDEO_CALL",
       "Node": "PMU_LIT_LIMIT_FREQ",
       "Duration": 0,
       "Value": "1328000"
@@ -2643,12 +2713,6 @@
     },
     {
       "PowerHint": "LOW_POWER",
-      "Node": "PMU_FORCE_LIMIT",
-      "Duration": 0,
-      "Value": "0"
-    },
-    {
-      "PowerHint": "LOW_POWER",
       "Node": "BigTjOffset",
       "Duration": 0,
       "Value": "1"
@@ -2831,12 +2895,6 @@
       "Node": "PMU_POLL",
       "Duration": 0,
       "Value": "1"
-    },
-    {
-      "PowerHint": "THERMAL_VIRTUAL-SKIN-HINT_LIGHT",
-      "Node": "PMU_FORCE_LIMIT",
-      "Duration": 0,
-      "Value": "0"
     },
     {
       "PowerHint": "THERMAL_VIRTUAL-SKIN-HINT_LIGHT",
@@ -3046,7 +3104,7 @@
       "PowerHint": "CAMERA_PROJECT11",
       "Node": "PMU_BIG_SPC_THRESHOLD",
       "Duration": 0,
-      "Value": "50"
+      "Value": "20"
     },
     {
       "PowerHint": "CAMERA_PROJECT11",
